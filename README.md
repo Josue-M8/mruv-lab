@@ -2,6 +2,8 @@
 
 Monitor web para estudiar el movimiento rectilíneo uniformemente variado (MRUV) en una rampa de 50 cm con Arduino Uno. La página se conecta al Arduino por USB desde el navegador (Web Serial).
 
+**[Probar la demo](https://josue-m8.github.io/mruv-lab/)**: activa "Modo Simulación" y pulsa "Auto 3 pruebas". No necesitas Arduino.
+
 ## Capturas
 
 Tomadas en modo simulación, sin Arduino.
