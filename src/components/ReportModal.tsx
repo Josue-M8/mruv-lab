@@ -24,21 +24,21 @@ export function ReportModal({ runs, onClose }: { runs: RunResult[]; onClose: () 
   const s = useMemo(() => summarize(runs), [runs]);
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4" onMouseDown={onClose}>
+    <div className="fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-2 lg:p-4" onMouseDown={onClose}>
       <div
         className="modal-in bg-humo w-full max-w-[1400px] h-[94vh] flex flex-col shadow-2xl"
         onMouseDown={(e) => e.stopPropagation()}
         role="dialog"
         aria-modal="true"
       >
-        <div className="bg-tinta text-white flex items-center gap-4 px-5 py-3">
-          <div>
+        <div className="bg-tinta text-white flex flex-wrap lg:flex-nowrap items-center gap-x-4 gap-y-2 px-4 lg:px-5 py-3">
+          <div className="flex-1 lg:flex-none min-w-0">
             <p className="text-[10px] uppercase tracking-[0.2em] text-yema font-bold">Reporte final · 3 pruebas</p>
             <h2 className="text-lg font-extrabold">
               Análisis MRUV — θ = {s.sameAngle ? `${s.angleDeg}°` : 'ángulos mixtos'}
             </h2>
           </div>
-          <div className="flex ml-6 self-end -mb-3">
+          <div className="flex order-last lg:order-none w-full lg:w-auto lg:ml-6 self-end -mb-3">
             {(
               [
                 { id: 'resultados', label: 'Resultados y Análisis MRUV', icon: BarChart3 },
@@ -48,20 +48,20 @@ export function ReportModal({ runs, onClose }: { runs: RunResult[]; onClose: () 
               <button
                 key={t.id}
                 onClick={() => setTab(t.id)}
-                className={`flex items-center gap-2 px-4 py-2.5 text-sm font-bold transition-colors ${
+                className={`flex flex-1 lg:flex-none items-center justify-center gap-2 px-3 lg:px-4 py-2.5 text-xs lg:text-sm font-bold transition-colors ${
                   tab === t.id ? 'bg-humo text-tinta' : 'text-white/60 hover:text-white hover:bg-white/5'
                 }`}
               >
-                <t.icon className="w-4 h-4" /> {t.label}
+                <t.icon className="w-4 h-4 shrink-0" /> {t.label}
               </button>
             ))}
           </div>
-          <button onClick={onClose} className="ml-auto p-2 hover:bg-white/10" aria-label="Cerrar">
+          <button onClick={onClose} className="ml-auto shrink-0 p-2 hover:bg-white/10" aria-label="Cerrar">
             <X className="w-5 h-5" />
           </button>
         </div>
 
-        <div className="flex-1 overflow-auto p-5">
+        <div className="flex-1 overflow-auto p-3 lg:p-5">
           {tab === 'resultados' ? <ResultsTab runs={runs} s={s} /> : <PredictorTab runs={runs} s={s} />}
         </div>
       </div>

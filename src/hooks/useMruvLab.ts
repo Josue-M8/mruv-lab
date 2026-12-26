@@ -18,8 +18,11 @@ import { useSerial } from './useSerial';
 
 const PWM = [0, 120, 160, 210, 255];
 
+// La web pública se compila con VITE_DEMO=1 y abre con la simulación activa.
+const DEMO = import.meta.env.VITE_DEMO === '1';
+
 export function useMruvLab() {
-  const [simMode, setSimMode] = useState(false);
+  const [simMode, setSimMode] = useState(DEMO);
   const [slowMo, setSlowMo] = useState(1); // delay multiplier in simulation
   const [angle, setAngle] = useState<AngleCode>('C');
   const [motor, setMotor] = useState<MotorLevel>(0);
@@ -40,7 +43,7 @@ export function useMruvLab() {
   const pendingRef = useRef<ParsedResults>({});
   const finalizeTimer = useRef<number | null>(null);
   const simTimers = useRef<number[]>([]);
-  const simModeRef = useRef(false);
+  const simModeRef = useRef(DEMO);
   const slowMoRef = useRef(1);
   const phaseRef = useRef<RunPhase>('esperando');
   const stopPosRef = useRef<number | null>(null);
