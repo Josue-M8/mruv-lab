@@ -2,6 +2,14 @@
 
 Monitor web para estudiar el movimiento rectilíneo uniformemente variado (MRUV) en una rampa de 50 cm con Arduino Uno. La página se conecta al Arduino por USB desde el navegador (Web Serial).
 
+## Capturas
+
+Tomadas en modo simulación, sin Arduino.
+
+![Panel con la rampa, los sensores y las pruebas](docs/img/panel.png)
+
+![Reporte final con la gráfica de posición y tiempo](docs/img/reporte.png)
+
 ## Qué hace
 - Controla los motores (velocidades 0 a 4) y la inclinación de la rampa (0°, 10° y 20°).
 - Lee tres sensores infrarrojos (10, 25 y 40 cm) y un ultrasónico HC-SR04 al final.
