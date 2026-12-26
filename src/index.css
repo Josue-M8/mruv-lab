@@ -1,0 +1,85 @@
+@import "tailwindcss";
+
+@theme {
+  --color-rojo: #e0342b;
+  --color-rojo-dark: #b3241d;
+  --color-yema: #f7b500;
+  --color-yema-dark: #d19700;
+  --color-lima: #9ae62b;
+  --color-lima-dark: #5e9c0a;
+  --color-tinta: #121212;
+  --color-grafito: #2a2a2a;
+  --color-humo: #ecebe6;
+  --font-sans: "Inter", "Segoe UI", ui-sans-serif, system-ui, Roboto, Arial, sans-serif;
+  --font-mono: "JetBrains Mono", "Cascadia Code", Consolas, ui-monospace, monospace;
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.08), 0 2px 6px rgba(0, 0, 0, 0.06);
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--color-humo);
+  color: var(--color-tinta);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+.card {
+  background: #fff;
+  box-shadow: var(--shadow-card);
+}
+
+.panel-title {
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #6b6b6b;
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+input[type="range"] {
+  accent-color: var(--color-yema-dark);
+}
+
+@keyframes led-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.55; }
+}
+.led-pulse {
+  animation: led-pulse 1.4s ease-in-out infinite;
+}
+
+@keyframes modal-in {
+  from { opacity: 0; transform: translateY(12px) scale(0.99); }
+  to { opacity: 1; transform: none; }
+}
+.modal-in {
+  animation: modal-in 0.25s ease-out;
+}
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: #b9b9b4; }
+::-webkit-scrollbar-track { background: transparent; }
+
+@keyframes flash-num {
+  from { background: rgba(247, 181, 0, 0.45); }
+  to { background: transparent; }
+}
+.flash-num {
+  animation: flash-num 0.9s ease-out;
+}
+
+/* Fórmulas: letra con subíndices (₀ ₁ ₂ ₘ) y números alineados */
+.font-formula {
+  font-family: "Segoe UI", "Cambria Math", "Noto Sans", Arial, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
